@@ -17,6 +17,8 @@ spec:
       options: ["true", "false"]
       description: "Skip running linter"
 
+---
+
 variables:
   GIT_DEPTH: 0
   OS: "$[[ inputs.os ]]"
