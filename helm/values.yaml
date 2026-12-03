@@ -12,7 +12,7 @@ replicaCount: 1
 image:
   registry: "ghcr.io"
   repository: "g-surkis/kbot"
-  tag: "v1.0.1-bd4f43d"
+  tag: "v1.0.1-cee46b3"
   os: linux
   arch: amd64
 secret:

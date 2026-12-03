@@ -3,4 +3,4 @@ appVersion: 1.16.0
 description: A Helm chart for Kubernetes
 name: kbot
 type: application
-version: v1.0.1-bd4f43d
+version: v1.0.1-cee46b3
