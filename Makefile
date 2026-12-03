@@ -5,6 +5,7 @@ REGISTRY ?= ghcr.io/g-surkis
 VERSION=$(shell git describe --tags --abbrev=0)-$(shell git rev-parse --short HEAD)
 TARGETARCH=$(shell go env GOARCH)
 TARGETOS=${shell go env GOOS}
+PLATFORMS ?= linux/amd64,linux/arm64
 
 # ARCH=$(lastword $(subst /, ,${PLATFORMS}))
 
@@ -17,15 +18,22 @@ get:
 build: format get
 	CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -v -o kbot -ldflags "-X="github.com/g-surkis/kbot/cmd.appVersion=${VERSION}
 
-image:
-	docker build . -t ${REGISTRY}/${APP}:${VERSION}-${TARGETOS}-${TARGETARCH}
+# image:
+# 	docker build . -t ${REGISTRY}/${APP}:${VERSION}-${TARGETOS}-${TARGETARCH}
 
 # image:
 # 	docker buildx build --platform ${PLATFORMS} \
 # 		-t ${REGISTRY}/${APP}:${VERSION}-${ARCH} --push .
 
+image:
+	docker buildx build --platform ${PLATFORMS} \
+		-t ${REGISTRY}/${APP}:${VERSION} --push .
+
 push:
-	docker push ${REGISTRY}/${APP}:${VERSION}-${TARGETOS}-${TARGETARCH}
+	@echo "push is done by buildx in 'image'"
+
+# push:
+# 	docker push ${REGISTRY}/${APP}:${VERSION}-${TARGETOS}-${TARGETARCH}
 
 lint: 
 	golint
